@@ -39,10 +39,15 @@ target_link_libraries(
         nlohmann_json::nlohmann_json
 )
 
-target_compile_options(
-        Sudoku
-        PRIVATE
-        -Wall
-        -Wextra
-        -Wpedantic
-)
+if (MSVC)
+    target_compile_options(Sudoku PRIVATE
+            /W4
+            /permissive-
+    )
+else ()
+    target_compile_options(Sudoku PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+    )
+endif ()

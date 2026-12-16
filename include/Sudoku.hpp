@@ -4,6 +4,7 @@
 #include <array>
 #include <bit>
 #include <deque>
+#include <string>
 #include <vector>
 
 class SudokuCSP final {
